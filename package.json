@@ -1,0 +1,27 @@
+{
+  "name": "devvault-local-project-manager",
+  "version": "0.1.1",
+  "description": "Offline desktop workspace for managing local projects and files",
+  "main": "src/main/main.js",
+  "author": "DevVault Community",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "dist": "electron-builder --win nsis",
+    "dist:dir": "electron-builder --dir",
+    "check": "node --check src/main/main.js && node --check src/preload/preload.js && node --check src/renderer/js/app.js"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.devvault.desktop",
+    "productName": "DevVault",
+    "directories": { "output": "release" },
+    "files": ["src/**/*", "package.json", "README.md", "LICENSE"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true }
+  }
+}

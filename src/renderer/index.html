@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; img-src 'self' file: data: blob:; media-src 'self' file: data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>DevVault</title><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">DV</div><div><b>DevVault</b><small>LOCAL WORKSPACE</small></div></div>
+    <button class="add-project" id="addProjectBtn"><span>＋</span> افزودن پروژه جدید</button>
+    <div class="nav-label">فضای کاری</div>
+    <nav class="main-nav">
+      <button class="nav-item active" data-view="dashboard"><span>◫</span> داشبورد</button>
+      <button class="nav-item" data-view="all"><span>▦</span> تمام پروژه‌ها <em id="projectCount">0</em></button>
+      <button class="nav-item" data-view="favorites"><span>☆</span> علاقه‌مندی‌ها</button>
+      <button class="nav-item" data-view="recent"><span>◷</span> اخیراً بازشده</button>
+    </nav>
+    <div class="nav-label">دسته‌بندی‌ها</div>
+    <nav class="main-nav" id="categoryNav">
+      <button class="nav-item" data-category="programming"><span>⌘</span> برنامه‌نویسی</button>
+      <button class="nav-item" data-category="editing"><span>▶</span> ادیت و تدوین</button>
+      <button class="nav-item" data-category="design"><span>✦</span> طراحی گرافیک</button>
+      <button class="nav-item" data-category="office"><span>▤</span> اسناد و اداری</button>
+      <button class="nav-item" data-category="media"><span>♫</span> موسیقی و رسانه</button>
+      <button class="nav-item" data-category="archive"><span>▣</span> آرشیو شخصی</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="local-status"><span class="pulse"></span><div><b>ذخیره‌سازی محلی</b><small>اطلاعات روی همین دستگاه</small></div></div>
+      <button class="nav-item" data-view="storage"><span>▥</span> تحلیل فضای ذخیره‌سازی</button>
+      <button class="nav-item" data-view="duplicates"><span>⧉</span> فایل‌های تکراری</button>
+      <button class="nav-item" data-view="settings"><span>⚙</span> تنظیمات</button>
+    </div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><div class="breadcrumbs"><span>DevVault</span><i>/</i><b id="crumbTitle">داشبورد</b></div><div class="top-actions"><div class="search-box"><span>⌕</span><input id="globalSearch" placeholder="جست‌وجوی پروژه‌ها..."><kbd>Ctrl K</kbd></div><button class="icon-btn" id="themeBtn" title="تغییر تم">☼</button><div class="avatar">DV</div></div></header>
+    <section class="content" id="content"></section>
+  </main>
+</div>
+<div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal" id="modal"></div></div>
+<div class="toast-stack" id="toastStack"></div>
+<script src="js/app.js"></script>
+</body></html>
